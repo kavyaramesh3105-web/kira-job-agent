@@ -1,5 +1,5 @@
 import streamlit as st
-
+from data.jobs import jobs
 # ----------------------------
 # Page Configuration
 # ----------------------------
@@ -87,8 +87,22 @@ elif page == "🔍 Search Jobs":
 
     st.title("🔍 AI Job Search")
 
-    st.info("This feature will search LinkedIn, Indeed, Naukri and Company Career pages.")
+    st.write("Here are the latest opportunities for you.")
 
+    for job in jobs:
+
+        with st.container():
+
+            st.subheader(job["role"])
+
+            st.write("🏢 Company:", job["company"])
+            st.write("📍 Location:", job["location"])
+            st.write("💰 Salary:", job["salary"])
+            st.write("🎯 Match:", f'{job["match"]}%')
+
+            st.link_button("Apply", job["apply"])
+
+            st.divider()
 # ----------------------------
 # RESUME PAGE
 # ----------------------------
