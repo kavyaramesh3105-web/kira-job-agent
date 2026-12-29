@@ -93,7 +93,6 @@ elif page == "🔍 Search Jobs":
 for job in jobs:
     display_job_card(job)
 
-            st.divider()
 # ----------------------------
 # RESUME PAGE
 # ----------------------------
