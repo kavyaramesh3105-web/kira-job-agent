@@ -1,5 +1,6 @@
 import streamlit as st
 from data.jobs import jobs
+from components.job_card import display_job_card
 # ----------------------------
 # Page Configuration
 # ----------------------------
@@ -89,18 +90,8 @@ elif page == "🔍 Search Jobs":
 
     st.write("Here are the latest opportunities for you.")
 
-    for job in jobs:
-
-        with st.container():
-
-            st.subheader(job["role"])
-
-            st.write("🏢 Company:", job["company"])
-            st.write("📍 Location:", job["location"])
-            st.write("💰 Salary:", job["salary"])
-            st.write("🎯 Match:", f'{job["match"]}%')
-
-            st.link_button("Apply", job["apply"])
+for job in jobs:
+    display_job_card(job)
 
             st.divider()
 # ----------------------------
