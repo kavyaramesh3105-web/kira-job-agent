@@ -90,8 +90,8 @@ elif page == "🔍 Search Jobs":
 
     st.write("Here are the latest opportunities for you.")
 
-for job in jobs:
-    display_job_card(job)
+    for job in jobs:
+        display_job_card(job)
 
 # ----------------------------
 # RESUME PAGE
