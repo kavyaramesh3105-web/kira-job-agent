@@ -34,6 +34,8 @@ def get_jobs():
     )
 
     result = response.json()
+    st.write("Status Code:", response.status_code)
+    st.write(result)
 
     jobs = []
 
@@ -41,7 +43,7 @@ def get_jobs():
     if result.get("status") == "OK":
 
         # Get the list of jobs from the API response
-        job_list = result.get("data", {}).get("jobs", [])
+        job_list = result.get("data", [])
 
         for job in job_list:
 
