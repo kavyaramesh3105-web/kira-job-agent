@@ -1,5 +1,5 @@
 import streamlit as st
-from data.jobs import jobs
+from data.jobs import get_jobs
 from components.job_card import display_job_card
 # ----------------------------
 # Page Configuration
@@ -90,8 +90,10 @@ elif page == "🔍 Search Jobs":
 
     st.write("Here are the latest opportunities for you.")
 
+    jobs = get_jobs()
+
     for job in jobs:
-        display_job_card(job)
+      display_job_card(job)
 
 # ----------------------------
 # RESUME PAGE

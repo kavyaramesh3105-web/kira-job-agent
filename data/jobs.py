@@ -1,26 +1,66 @@
-jobs = [
-    {
-        "company": "Bosch",
-        "role": "Operations Analyst",
-        "location": "Bangalore",
-        "salary": "₹10-14 LPA",
-        "match": 95,
-        "apply": "https://www.bosch.in/careers/"
-    },
-    {
-        "company": "Amazon",
-        "role": "Business Operations Associate",
-        "location": "Hyderabad",
-        "salary": "₹8-12 LPA",
-        "match": 92,
-        "apply": "https://www.amazon.jobs/"
-    },
-    {
-        "company": "Deloitte",
-        "role": "Operations Consultant",
-        "location": "Bangalore",
-        "salary": "₹9-13 LPA",
-        "match": 90,
-        "apply": "https://www2.deloitte.com/"
+import os
+import requests
+import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_KEY = os.getenv("RAPIDAPI_KEY")
+
+if not API_KEY:
+    API_KEY=st.secrets["RAPIDAPI_KEY"]
+
+def get_jobs():
+
+    url = "https://jsearch.p.rapidapi.com/search-v2"
+
+    querystring = {
+        "query": "Operations Analyst Bangalore",
+        "num_pages": "1",
+        "country": "in",
+        "date_posted": "all"
     }
-]
+
+    headers = {
+        "x-rapidapi-key": API_KEY,
+        "x-rapidapi-host": "jsearch.p.rapidapi.com"
+    }
+
+    response = requests.get(
+        url,
+        headers=headers,
+        params=querystring
+    )
+
+    result = response.json()
+
+    jobs = []
+
+    # Make sure the response is successful
+    if result.get("status") == "OK":
+
+        # Get the list of jobs from the API response
+        job_list = result.get("data", {}).get("jobs", [])
+
+        for job in job_list:
+
+            jobs.append({
+                "company": job.get("employer_name", "Unknown"),
+                "role": job.get("job_title", "Unknown"),
+                "location": job.get("job_city", "Unknown"),
+                "salary": (
+                  job.get("job_salary")
+                  or job.get("job_salary_string")
+                  or "Not Mentioned"
+                ),
+                "match": 90,
+                "apply": job.get("job_apply_link", "#")
+            })
+
+    return jobs
+
+
+if __name__ == "__main__":
+    jobs = get_jobs()
+    print(f"Found {len(jobs)} jobs")
+    print(jobs[:3])   # Print first 3 jobs only
