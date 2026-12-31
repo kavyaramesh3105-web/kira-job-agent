@@ -9,6 +9,7 @@ API_KEY = os.getenv("RAPIDAPI_KEY")
 
 if not API_KEY:
     API_KEY = st.secrets.get("RAPIDAPI_KEY", "")
+st.write("API Key loaded:", bool(API_KEY))
 
 def get_jobs():
 
