@@ -9,7 +9,7 @@ API_KEY = os.getenv("RAPIDAPI_KEY")
 
 if not API_KEY:
     API_KEY = st.secrets.get("RAPIDAPI_KEY", "")
-st.write("API Key loaded:", bool(API_KEY))
+
 
 def get_jobs():
 
@@ -34,8 +34,7 @@ def get_jobs():
     )
 
     result = response.json()
-    st.write("Status Code:", response.status_code)
-    st.write(result)
+    
 
     jobs = []
 
@@ -43,7 +42,8 @@ def get_jobs():
     if result.get("status") == "OK":
 
         # Get the list of jobs from the API response
-        job_list = result.get("data", [])
+        job_list = result["data"]["jobs"]
+
 
         for job in job_list:
 
