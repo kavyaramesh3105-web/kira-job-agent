@@ -8,7 +8,7 @@ load_dotenv()
 API_KEY = os.getenv("RAPIDAPI_KEY")
 
 if not API_KEY:
-    API_KEY=st.secrets["RAPIDAPI_KEY"]
+    API_KEY = st.secrets.get("RAPIDAPI_KEY", "")
 
 def get_jobs():
 
